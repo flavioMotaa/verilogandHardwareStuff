@@ -1,0 +1,318 @@
+#! /usr/bin/vvp
+:ivl_version "12.0 (stable)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/system.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_sys.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/vhdl_textio.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/v2005_math.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/va_math.vpi";
+:vpi_module "/usr/lib/x86_64-linux-gnu/ivl/v2009.vpi";
+S_0x559a5a04e4a0 .scope package, "$unit" "$unit" 2 1;
+ .timescale 0 0;
+S_0x559a5a048840 .scope module, "tb_ripple_adder" "tb_ripple_adder" 3 3;
+ .timescale -9 -12;
+P_0x559a5a045dc0 .param/l "WIDTH" 1 3 5, +C4<00000000000000000000000000000100>;
+v0x559a5a087380_0 .var "a", 3 0;
+v0x559a5a087460_0 .var "b", 3 0;
+v0x559a5a087530_0 .var "cin", 0 0;
+v0x559a5a087630_0 .net "cout", 0 0, L_0x559a5a08a750;  1 drivers
+v0x559a5a087700_0 .var "esperado", 4 0;
+v0x559a5a0877f0_0 .var/i "falhas", 31 0;
+v0x559a5a087890_0 .var/i "ia", 31 0;
+v0x559a5a087970_0 .var/i "ib", 31 0;
+v0x559a5a087a50_0 .var/i "ic", 31 0;
+v0x559a5a087bc0_0 .var "obtido", 4 0;
+v0x559a5a087ca0_0 .net "sum", 3 0, L_0x559a5a08a3b0;  1 drivers
+S_0x559a5a04b670 .scope module, "dut" "ripple_adder" 3 12, 4 1 0, S_0x559a5a048840;
+ .timescale 0 0;
+    .port_info 0 /INPUT 4 "a";
+    .port_info 1 /INPUT 4 "b";
+    .port_info 2 /INPUT 1 "cin";
+    .port_info 3 /OUTPUT 4 "sum";
+    .port_info 4 /OUTPUT 1 "cout";
+P_0x559a5a047ee0 .param/l "WIDTH" 0 4 2, +C4<00000000000000000000000000000100>;
+L_0x559a5a08a340 .functor BUFZ 1, v0x559a5a087530_0, C4<0>, C4<0>, C4<0>;
+v0x559a5a086d00_0 .net *"_ivl_33", 0 0, L_0x559a5a08a340;  1 drivers
+v0x559a5a086e00_0 .net "a", 3 0, v0x559a5a087380_0;  1 drivers
+v0x559a5a086ee0_0 .net "b", 3 0, v0x559a5a087460_0;  1 drivers
+v0x559a5a086fa0_0 .net "c", 4 0, L_0x559a5a08a450;  1 drivers
+v0x559a5a087080_0 .net "cin", 0 0, v0x559a5a087530_0;  1 drivers
+v0x559a5a087140_0 .net "cout", 0 0, L_0x559a5a08a750;  alias, 1 drivers
+v0x559a5a087200_0 .net "sum", 3 0, L_0x559a5a08a3b0;  alias, 1 drivers
+L_0x559a5a0882b0 .part v0x559a5a087380_0, 0, 1;
+L_0x559a5a0883e0 .part v0x559a5a087460_0, 0, 1;
+L_0x559a5a088510 .part L_0x559a5a08a450, 0, 1;
+L_0x559a5a088bf0 .part v0x559a5a087380_0, 1, 1;
+L_0x559a5a088d50 .part v0x559a5a087460_0, 1, 1;
+L_0x559a5a088e80 .part L_0x559a5a08a450, 1, 1;
+L_0x559a5a089550 .part v0x559a5a087380_0, 2, 1;
+L_0x559a5a089710 .part v0x559a5a087460_0, 2, 1;
+L_0x559a5a089920 .part L_0x559a5a08a450, 2, 1;
+L_0x559a5a089ec0 .part v0x559a5a087380_0, 3, 1;
+L_0x559a5a08a050 .part v0x559a5a087460_0, 3, 1;
+L_0x559a5a08a180 .part L_0x559a5a08a450, 3, 1;
+L_0x559a5a08a3b0 .concat8 [ 1 1 1 1], L_0x559a5a05ff60, L_0x559a5a0886b0, L_0x559a5a089060, L_0x559a5a089ac0;
+LS_0x559a5a08a450_0_0 .concat8 [ 1 1 1 1], L_0x559a5a08a340, L_0x559a5a0881a0, L_0x559a5a088ae0, L_0x559a5a089440;
+LS_0x559a5a08a450_0_4 .concat8 [ 1 0 0 0], L_0x559a5a089db0;
+L_0x559a5a08a450 .concat8 [ 4 1 0 0], LS_0x559a5a08a450_0_0, LS_0x559a5a08a450_0_4;
+L_0x559a5a08a750 .part L_0x559a5a08a450, 4, 1;
+S_0x559a5a04d5f0 .scope generate, "stage[0]" "stage[0]" 4 16, 4 16 0, S_0x559a5a04b670;
+ .timescale 0 0;
+P_0x559a5a045360 .param/l "i" 1 4 16, +C4<00>;
+S_0x559a5a04a7c0 .scope module, "u_fa" "full_adder" 4 17, 5 2 0, S_0x559a5a04d5f0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /INPUT 1 "cin";
+    .port_info 3 /OUTPUT 1 "sum";
+    .port_info 4 /OUTPUT 1 "cout";
+L_0x559a5a05fd20 .functor XOR 1, L_0x559a5a0882b0, L_0x559a5a0883e0, C4<0>, C4<0>;
+L_0x559a5a05ff60 .functor XOR 1, L_0x559a5a05fd20, L_0x559a5a088510, C4<0>, C4<0>;
+L_0x559a5a05ffd0 .functor AND 1, L_0x559a5a0882b0, L_0x559a5a0883e0, C4<1>, C4<1>;
+L_0x559a5a087ef0 .functor AND 1, L_0x559a5a0882b0, L_0x559a5a088510, C4<1>, C4<1>;
+L_0x559a5a087fe0 .functor OR 1, L_0x559a5a05ffd0, L_0x559a5a087ef0, C4<0>, C4<0>;
+L_0x559a5a0880f0 .functor AND 1, L_0x559a5a0883e0, L_0x559a5a088510, C4<1>, C4<1>;
+L_0x559a5a0881a0 .functor OR 1, L_0x559a5a087fe0, L_0x559a5a0880f0, C4<0>, C4<0>;
+v0x559a5a048f50_0 .net *"_ivl_0", 0 0, L_0x559a5a05fd20;  1 drivers
+v0x559a5a046120_0 .net *"_ivl_10", 0 0, L_0x559a5a0880f0;  1 drivers
+v0x559a5a04b9b0_0 .net *"_ivl_4", 0 0, L_0x559a5a05ffd0;  1 drivers
+v0x559a5a048b80_0 .net *"_ivl_6", 0 0, L_0x559a5a087ef0;  1 drivers
+v0x559a5a045d20_0 .net *"_ivl_8", 0 0, L_0x559a5a087fe0;  1 drivers
+v0x559a5a083dd0_0 .net "a", 0 0, L_0x559a5a0882b0;  1 drivers
+v0x559a5a083e90_0 .net "b", 0 0, L_0x559a5a0883e0;  1 drivers
+v0x559a5a083f50_0 .net "cin", 0 0, L_0x559a5a088510;  1 drivers
+v0x559a5a084010_0 .net "cout", 0 0, L_0x559a5a0881a0;  1 drivers
+v0x559a5a0840d0_0 .net "sum", 0 0, L_0x559a5a05ff60;  1 drivers
+S_0x559a5a084230 .scope generate, "stage[1]" "stage[1]" 4 16, 4 16 0, S_0x559a5a04b670;
+ .timescale 0 0;
+P_0x559a5a084400 .param/l "i" 1 4 16, +C4<01>;
+S_0x559a5a0844c0 .scope module, "u_fa" "full_adder" 4 17, 5 2 0, S_0x559a5a084230;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /INPUT 1 "cin";
+    .port_info 3 /OUTPUT 1 "sum";
+    .port_info 4 /OUTPUT 1 "cout";
+L_0x559a5a088640 .functor XOR 1, L_0x559a5a088bf0, L_0x559a5a088d50, C4<0>, C4<0>;
+L_0x559a5a0886b0 .functor XOR 1, L_0x559a5a088640, L_0x559a5a088e80, C4<0>, C4<0>;
+L_0x559a5a088720 .functor AND 1, L_0x559a5a088bf0, L_0x559a5a088d50, C4<1>, C4<1>;
+L_0x559a5a088830 .functor AND 1, L_0x559a5a088bf0, L_0x559a5a088e80, C4<1>, C4<1>;
+L_0x559a5a088920 .functor OR 1, L_0x559a5a088720, L_0x559a5a088830, C4<0>, C4<0>;
+L_0x559a5a088a30 .functor AND 1, L_0x559a5a088d50, L_0x559a5a088e80, C4<1>, C4<1>;
+L_0x559a5a088ae0 .functor OR 1, L_0x559a5a088920, L_0x559a5a088a30, C4<0>, C4<0>;
+v0x559a5a0846a0_0 .net *"_ivl_0", 0 0, L_0x559a5a088640;  1 drivers
+v0x559a5a0847a0_0 .net *"_ivl_10", 0 0, L_0x559a5a088a30;  1 drivers
+v0x559a5a084880_0 .net *"_ivl_4", 0 0, L_0x559a5a088720;  1 drivers
+v0x559a5a084970_0 .net *"_ivl_6", 0 0, L_0x559a5a088830;  1 drivers
+v0x559a5a084a50_0 .net *"_ivl_8", 0 0, L_0x559a5a088920;  1 drivers
+v0x559a5a084b80_0 .net "a", 0 0, L_0x559a5a088bf0;  1 drivers
+v0x559a5a084c40_0 .net "b", 0 0, L_0x559a5a088d50;  1 drivers
+v0x559a5a084d00_0 .net "cin", 0 0, L_0x559a5a088e80;  1 drivers
+v0x559a5a084dc0_0 .net "cout", 0 0, L_0x559a5a088ae0;  1 drivers
+v0x559a5a084f10_0 .net "sum", 0 0, L_0x559a5a0886b0;  1 drivers
+S_0x559a5a085070 .scope generate, "stage[2]" "stage[2]" 4 16, 4 16 0, S_0x559a5a04b670;
+ .timescale 0 0;
+P_0x559a5a085220 .param/l "i" 1 4 16, +C4<010>;
+S_0x559a5a0852e0 .scope module, "u_fa" "full_adder" 4 17, 5 2 0, S_0x559a5a085070;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /INPUT 1 "cin";
+    .port_info 3 /OUTPUT 1 "sum";
+    .port_info 4 /OUTPUT 1 "cout";
+L_0x559a5a088ff0 .functor XOR 1, L_0x559a5a089550, L_0x559a5a089710, C4<0>, C4<0>;
+L_0x559a5a089060 .functor XOR 1, L_0x559a5a088ff0, L_0x559a5a089920, C4<0>, C4<0>;
+L_0x559a5a0890d0 .functor AND 1, L_0x559a5a089550, L_0x559a5a089710, C4<1>, C4<1>;
+L_0x559a5a089190 .functor AND 1, L_0x559a5a089550, L_0x559a5a089920, C4<1>, C4<1>;
+L_0x559a5a089280 .functor OR 1, L_0x559a5a0890d0, L_0x559a5a089190, C4<0>, C4<0>;
+L_0x559a5a089390 .functor AND 1, L_0x559a5a089710, L_0x559a5a089920, C4<1>, C4<1>;
+L_0x559a5a089440 .functor OR 1, L_0x559a5a089280, L_0x559a5a089390, C4<0>, C4<0>;
+v0x559a5a0854f0_0 .net *"_ivl_0", 0 0, L_0x559a5a088ff0;  1 drivers
+v0x559a5a0855f0_0 .net *"_ivl_10", 0 0, L_0x559a5a089390;  1 drivers
+v0x559a5a0856d0_0 .net *"_ivl_4", 0 0, L_0x559a5a0890d0;  1 drivers
+v0x559a5a0857c0_0 .net *"_ivl_6", 0 0, L_0x559a5a089190;  1 drivers
+v0x559a5a0858a0_0 .net *"_ivl_8", 0 0, L_0x559a5a089280;  1 drivers
+v0x559a5a0859d0_0 .net "a", 0 0, L_0x559a5a089550;  1 drivers
+v0x559a5a085a90_0 .net "b", 0 0, L_0x559a5a089710;  1 drivers
+v0x559a5a085b50_0 .net "cin", 0 0, L_0x559a5a089920;  1 drivers
+v0x559a5a085c10_0 .net "cout", 0 0, L_0x559a5a089440;  1 drivers
+v0x559a5a085d60_0 .net "sum", 0 0, L_0x559a5a089060;  1 drivers
+S_0x559a5a085ec0 .scope generate, "stage[3]" "stage[3]" 4 16, 4 16 0, S_0x559a5a04b670;
+ .timescale 0 0;
+P_0x559a5a086070 .param/l "i" 1 4 16, +C4<011>;
+S_0x559a5a086150 .scope module, "u_fa" "full_adder" 4 17, 5 2 0, S_0x559a5a085ec0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /INPUT 1 "cin";
+    .port_info 3 /OUTPUT 1 "sum";
+    .port_info 4 /OUTPUT 1 "cout";
+L_0x559a5a089a50 .functor XOR 1, L_0x559a5a089ec0, L_0x559a5a08a050, C4<0>, C4<0>;
+L_0x559a5a089ac0 .functor XOR 1, L_0x559a5a089a50, L_0x559a5a08a180, C4<0>, C4<0>;
+L_0x559a5a089b30 .functor AND 1, L_0x559a5a089ec0, L_0x559a5a08a050, C4<1>, C4<1>;
+L_0x559a5a089ba0 .functor AND 1, L_0x559a5a089ec0, L_0x559a5a08a180, C4<1>, C4<1>;
+L_0x559a5a089c40 .functor OR 1, L_0x559a5a089b30, L_0x559a5a089ba0, C4<0>, C4<0>;
+L_0x559a5a089d00 .functor AND 1, L_0x559a5a08a050, L_0x559a5a08a180, C4<1>, C4<1>;
+L_0x559a5a089db0 .functor OR 1, L_0x559a5a089c40, L_0x559a5a089d00, C4<0>, C4<0>;
+v0x559a5a086330_0 .net *"_ivl_0", 0 0, L_0x559a5a089a50;  1 drivers
+v0x559a5a086430_0 .net *"_ivl_10", 0 0, L_0x559a5a089d00;  1 drivers
+v0x559a5a086510_0 .net *"_ivl_4", 0 0, L_0x559a5a089b30;  1 drivers
+v0x559a5a086600_0 .net *"_ivl_6", 0 0, L_0x559a5a089ba0;  1 drivers
+v0x559a5a0866e0_0 .net *"_ivl_8", 0 0, L_0x559a5a089c40;  1 drivers
+v0x559a5a086810_0 .net "a", 0 0, L_0x559a5a089ec0;  1 drivers
+v0x559a5a0868d0_0 .net "b", 0 0, L_0x559a5a08a050;  1 drivers
+v0x559a5a086990_0 .net "cin", 0 0, L_0x559a5a08a180;  1 drivers
+v0x559a5a086a50_0 .net "cout", 0 0, L_0x559a5a089db0;  1 drivers
+v0x559a5a086ba0_0 .net "sum", 0 0, L_0x559a5a089ac0;  1 drivers
+    .scope S_0x559a5a048840;
+T_0 ;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x559a5a0877f0_0, 0, 32;
+    %end;
+    .thread T_0, $init;
+    .scope S_0x559a5a048840;
+T_1 ;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x559a5a087a50_0, 0, 32;
+T_1.0 ;
+    %load/vec4 v0x559a5a087a50_0;
+    %cmpi/s 2, 0, 32;
+    %jmp/0xz T_1.1, 5;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x559a5a087890_0, 0, 32;
+T_1.2 ;
+    %load/vec4 v0x559a5a087890_0;
+    %cmpi/s 16, 0, 32;
+    %jmp/0xz T_1.3, 5;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x559a5a087970_0, 0, 32;
+T_1.4 ;
+    %load/vec4 v0x559a5a087970_0;
+    %cmpi/s 16, 0, 32;
+    %jmp/0xz T_1.5, 5;
+    %load/vec4 v0x559a5a087890_0;
+    %pad/s 4;
+    %store/vec4 v0x559a5a087380_0, 0, 4;
+    %load/vec4 v0x559a5a087970_0;
+    %pad/s 4;
+    %store/vec4 v0x559a5a087460_0, 0, 4;
+    %load/vec4 v0x559a5a087a50_0;
+    %pad/s 1;
+    %store/vec4 v0x559a5a087530_0, 0, 1;
+    %delay 1000, 0;
+    %load/vec4 v0x559a5a087890_0;
+    %load/vec4 v0x559a5a087970_0;
+    %add;
+    %load/vec4 v0x559a5a087a50_0;
+    %add;
+    %pad/s 5;
+    %store/vec4 v0x559a5a087700_0, 0, 5;
+    %load/vec4 v0x559a5a087630_0;
+    %load/vec4 v0x559a5a087ca0_0;
+    %concat/vec4; draw_concat_vec4
+    %store/vec4 v0x559a5a087bc0_0, 0, 5;
+    %load/vec4 v0x559a5a087bc0_0;
+    %load/vec4 v0x559a5a087700_0;
+    %cmp/ne;
+    %jmp/0xz  T_1.6, 6;
+    %vpi_call/w 3 37 "$display", "FALHA: a=%0d b=%0d cin=%0d  esperado=%0d (cout=%0b sum=%0d)  obtido=%0d (cout=%0b sum=%0d)", v0x559a5a087890_0, v0x559a5a087970_0, v0x559a5a087a50_0, v0x559a5a087700_0, &PV<v0x559a5a087700_0, 4, 1>, &PV<v0x559a5a087700_0, 0, 4>, v0x559a5a087bc0_0, &PV<v0x559a5a087bc0_0, 4, 1>, &PV<v0x559a5a087bc0_0, 0, 4> {0 0 0};
+    %load/vec4 v0x559a5a0877f0_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x559a5a0877f0_0, 0, 32;
+T_1.6 ;
+    %load/vec4 v0x559a5a087970_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x559a5a087970_0, 0, 32;
+    %jmp T_1.4;
+T_1.5 ;
+    %load/vec4 v0x559a5a087890_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x559a5a087890_0, 0, 32;
+    %jmp T_1.2;
+T_1.3 ;
+    %load/vec4 v0x559a5a087a50_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x559a5a087a50_0, 0, 32;
+    %jmp T_1.0;
+T_1.1 ;
+    %vpi_call/w 3 46 "$display", "--- casos de carry prolongado ---" {0 0 0};
+    %pushi/vec4 15, 0, 4;
+    %store/vec4 v0x559a5a087380_0, 0, 4;
+    %pushi/vec4 1, 0, 4;
+    %store/vec4 v0x559a5a087460_0, 0, 4;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x559a5a087530_0, 0, 1;
+    %delay 1000, 0;
+    %load/vec4 v0x559a5a087630_0;
+    %load/vec4 v0x559a5a087ca0_0;
+    %concat/vec4; draw_concat_vec4
+    %cmpi/ne 16, 0, 5;
+    %jmp/0xz  T_1.8, 6;
+    %load/vec4 v0x559a5a087630_0;
+    %load/vec4 v0x559a5a087ca0_0;
+    %concat/vec4; draw_concat_vec4
+    %vpi_call/w 3 49 "$display", "FALHA carry longo: a=1111 b=0001 -> {cout,sum}=%b", S<0,vec4,u5> {1 0 0};
+    %load/vec4 v0x559a5a0877f0_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x559a5a0877f0_0, 0, 32;
+T_1.8 ;
+    %pushi/vec4 15, 0, 4;
+    %store/vec4 v0x559a5a087380_0, 0, 4;
+    %pushi/vec4 15, 0, 4;
+    %store/vec4 v0x559a5a087460_0, 0, 4;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x559a5a087530_0, 0, 1;
+    %delay 1000, 0;
+    %load/vec4 v0x559a5a087630_0;
+    %load/vec4 v0x559a5a087ca0_0;
+    %concat/vec4; draw_concat_vec4
+    %cmpi/ne 30, 0, 5;
+    %jmp/0xz  T_1.10, 6;
+    %load/vec4 v0x559a5a087630_0;
+    %load/vec4 v0x559a5a087ca0_0;
+    %concat/vec4; draw_concat_vec4
+    %vpi_call/w 3 54 "$display", "FALHA carry longo: a=1111 b=1111 -> {cout,sum}=%b", S<0,vec4,u5> {1 0 0};
+    %load/vec4 v0x559a5a0877f0_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x559a5a0877f0_0, 0, 32;
+T_1.10 ;
+    %pushi/vec4 15, 0, 4;
+    %store/vec4 v0x559a5a087380_0, 0, 4;
+    %pushi/vec4 15, 0, 4;
+    %store/vec4 v0x559a5a087460_0, 0, 4;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x559a5a087530_0, 0, 1;
+    %delay 1000, 0;
+    %load/vec4 v0x559a5a087630_0;
+    %load/vec4 v0x559a5a087ca0_0;
+    %concat/vec4; draw_concat_vec4
+    %cmpi/ne 31, 0, 5;
+    %jmp/0xz  T_1.12, 6;
+    %load/vec4 v0x559a5a087630_0;
+    %load/vec4 v0x559a5a087ca0_0;
+    %concat/vec4; draw_concat_vec4
+    %vpi_call/w 3 59 "$display", "FALHA carry longo: a=1111 b=1111 cin=1 -> {cout,sum}=%b", S<0,vec4,u5> {1 0 0};
+    %load/vec4 v0x559a5a0877f0_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x559a5a0877f0_0, 0, 32;
+T_1.12 ;
+    %load/vec4 v0x559a5a0877f0_0;
+    %cmpi/e 0, 0, 32;
+    %jmp/0xz  T_1.14, 4;
+    %vpi_call/w 3 64 "$display", "OK: ripple_adder WIDTH=%0d passou em todas as 512+3 combina\303\247\303\265es.", P_0x559a5a045dc0 {0 0 0};
+    %jmp T_1.15;
+T_1.14 ;
+    %vpi_call/w 3 66 "$fatal", 32'sb00000000000000000000000000000001, "ripple_adder falhou em %0d casos.", v0x559a5a0877f0_0 {0 0 0};
+T_1.15 ;
+    %vpi_call/w 3 68 "$finish" {0 0 0};
+    %end;
+    .thread T_1;
+# The file index is used to find the file name in the following table.
+:file_names 6;
+    "N/A";
+    "<interactive>";
+    "-";
+    "tb/tb_ripple_adder.v";
+    "src/ripple_adder.v";
+    "src/full_adder.v";
