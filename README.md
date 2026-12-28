@@ -1,19 +1,28 @@
-# Semana 1 — esqueleto (opcional)
+# Semana 1 — Lógica combinacional em Verilog
 
-Boilerplate pronto para a sessão de segunda 28/12, 9h–12h, seguindo a folha do dia 1.
-Nada aqui resolve os circuitos: os módulos são placeholders (saída zero) e os
-gabaritos dos testbenches estão marcados TODO. O fluxo já compila e os
-testbenches já falham — vermelho primeiro, você deixa verde.
+Tradução de circuitos combinacionais conhecidos (Logisim/Nand2Tetris)
+para Verilog, com testbenches autoverificáveis exaustivos.
 
-- `make test` — compila e roda os três testbenches (Icarus Verilog), VCDs em `build/`
-- `make full_adder` (ou `mux2`, `decoder2to4`) — um de cada vez
-- `make lint` — Verilator nos três módulos
-- GTKWave: `gtkwave build/full_adder.vcd`
+## Módulos
 
-Ordem da folha: somador → mux → decodificador. Se você já tem sua própria
-estrutura de pastas, ignore este esqueleto sem culpa — ele é só para não
-gastar a primeira manhã com Makefile.
+| Módulo | Descrição |
+|---|---|
+| `full_adder` | Somador de 1 bit |
+| `mux2` | Mux 2:1 por equação booleana |
+| `decoder2to4` | Decodificador one-hot parametrizado (`N`, padrão 2) |
+| `mux_bytes` | Mux genérico parametrizado (`DAT_WIDTH`, `SEL_WIDTH`) |
+| `ripple_adder` | Somador ripple parametrizado (`WIDTH`), composto via `generate` |
 
-> **v2 (27/12 à tarde):** corrige um falso verde da v1 — nela, stub em zero e gabarito TODO em zero se anulavam e o `make test` dava PASS sem nada implementado. Agora o gabarito não preenchido é `x`, então os três testbenches falham de verdade até você escrever o esperado e implementar o circuito.
->
-> **v3 (28/12 de manhã):** corrige o `make lint` — a v2 passava os três módulos juntos ao Verilator sem `--top-module`, o que gera aviso MULTITOP (fatal por padrão) mesmo com os circuitos corretos. Agora o lint roda um módulo por vez. Antes de implementar, ele ainda vai reclamar de entradas não usadas nos placeholders; isso some quando você implementar.
+## Como rodar
+
+Requer Icarus Verilog, Verilator e Yosys.
+
+    make test   # todos os testbenches (exaustivos onde viável)
+    make lint   # Verilator -Wall, um módulo por vez
+
+## Notas
+
+- Gabarito e implementação chegam à resposta por caminhos diferentes
+  (ex.: decodificador por equações, gabarito por shift).
+- Síntese (Yosys, genérica): ripple de 4 bits = 28 células,
+  8 bits = 56 — custo linear na largura, 7 portas por full adder.
